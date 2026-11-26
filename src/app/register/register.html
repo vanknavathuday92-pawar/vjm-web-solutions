@@ -1,0 +1,305 @@
+
+<div class="register-page">
+
+  <!-- Navigation -->
+  <header class="register-navbar">
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">V</span>
+      <span>VJM Web Solutions</span>
+    </a>
+
+    <a routerLink="/" class="back-link">
+      ← Back to Home
+    </a>
+  </header>
+
+  <!-- Registration Container -->
+  <main class="register-container">
+
+    <!-- Heading -->
+    <div class="form-heading">
+      <span class="eyebrow">START YOUR PROJECT</span>
+
+      <h1>Website Requirement Form</h1>
+
+      <p>
+        Tell us about your business and website requirements.
+        Our team will contact you to discuss your project.
+      </p>
+    </div>
+
+    <form
+      #registrationForm="ngForm"
+      (ngSubmit)="submitForm()"
+      novalidate
+    >
+
+      <!-- Section 01 -->
+      <h2>01. Contact Information</h2>
+
+      <div class="form-grid">
+
+        <!-- Customer Name -->
+        <div class="form-group">
+          <label for="customerName">Customer Name *</label>
+
+          <input
+            id="customerName"
+            type="text"
+            name="customerName"
+            [(ngModel)]="enquiry.customerName"
+            placeholder="Enter your full name"
+            required
+            maxlength="100"
+            #customerName="ngModel"
+          >
+
+          <small class="field-error"
+            *ngIf="customerName.invalid && customerName.touched">
+            Please enter your name.
+          </small>
+        </div>
+
+        <!-- Mobile -->
+        <div class="form-group">
+          <label for="mobile">Mobile Number *</label>
+
+          <input
+            id="mobile"
+            type="tel"
+            name="mobile"
+            [(ngModel)]="enquiry.mobile"
+            placeholder="Enter 10-digit mobile number"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            inputmode="numeric"
+            required
+            #mobile="ngModel"
+          >
+
+          <small class="field-error"
+            *ngIf="mobile.invalid && mobile.touched">
+            Enter a valid 10-digit Indian mobile number.
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="enquiry.email"
+            placeholder="example@gmail.com"
+            required
+            email
+            maxlength="254"
+            #email="ngModel"
+          >
+
+          <small class="field-error"
+            *ngIf="email.invalid && email.touched">
+            Enter a valid email address.
+          </small>
+        </div>
+
+        <!-- Business -->
+        <div class="form-group">
+          <label for="businessName">
+            Business / Organisation Name
+          </label>
+
+          <input
+            id="businessName"
+            type="text"
+            name="businessName"
+            [(ngModel)]="enquiry.businessName"
+            placeholder="Enter business name"
+            maxlength="150"
+          >
+        </div>
+
+      </div>
+
+      <div class="form-divider"></div>
+
+      <!-- Section 02 -->
+      <h2>02. Website Requirements</h2>
+
+      <div class="form-grid">
+
+        <!-- Website Type -->
+        <div class="form-group">
+          <label for="websiteType">Website Type *</label>
+
+          <select
+            id="websiteType"
+            name="websiteType"
+            [(ngModel)]="enquiry.websiteType"
+            required
+            #websiteType="ngModel"
+          >
+            <option value="">Select website type</option>
+            <option>Business Website</option>
+            <option>E-commerce Website</option>
+            <option>Doctor / Clinic Website</option>
+            <option>Hospital Website</option>
+            <option>Diagnostic Centre Website</option>
+            <option>School / College Website</option>
+            <option>Coaching Centre Website</option>
+            <option>Real Estate Website</option>
+            <option>Restaurant Website</option>
+            <option>Hotel Website</option>
+            <option>Portfolio Website</option>
+            <option>Job Portal</option>
+            <option>Custom Web Application</option>
+            <option>Other</option>
+          </select>
+
+          <small class="field-error"
+            *ngIf="websiteType.invalid && websiteType.touched">
+            Please select a website type.
+          </small>
+        </div>
+
+        <!-- Budget -->
+        <div class="form-group">
+          <label for="budget">Estimated Budget *</label>
+
+          <select
+            id="budget"
+            name="budget"
+            [(ngModel)]="enquiry.budget"
+            required
+            #budget="ngModel"
+          >
+            <option value="">Select your budget</option>
+            <option>Below ₹5,000</option>
+            <option>₹5,000 – ₹10,000</option>
+            <option>₹10,000 – ₹25,000</option>
+            <option>₹25,000 – ₹50,000</option>
+            <option>₹50,000 – ₹1,00,000</option>
+            <option>Above ₹1,00,000</option>
+            <option>Need consultation</option>
+          </select>
+
+          <small class="field-error"
+            *ngIf="budget.invalid && budget.touched">
+            Please select your budget.
+          </small>
+        </div>
+
+        <!-- Pages -->
+        <div class="form-group">
+          <label for="pages">Number of Pages</label>
+
+          <select
+            id="pages"
+            name="pages"
+            [(ngModel)]="enquiry.pages"
+          >
+            <option value="">Select number of pages</option>
+            <option>1–5 Pages</option>
+            <option>5–10 Pages</option>
+            <option>10–20 Pages</option>
+            <option>More than 20 Pages</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+
+        <!-- Features -->
+        <div class="form-group">
+          <label for="features">Required Features</label>
+
+          <input
+            id="features"
+            type="text"
+            name="features"
+            [(ngModel)]="enquiry.features"
+            placeholder="Login, payment, booking, admin panel..."
+            maxlength="500"
+          >
+        </div>
+
+      </div>
+
+      <!-- Description -->
+      <div class="form-group full-width">
+        <label for="description">
+          Describe Your Website Requirements *
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="enquiry.description"
+          rows="5"
+          placeholder="Explain your business, website requirements and features..."
+          required
+          minlength="5"
+          maxlength="3000"
+          #description="ngModel"
+        ></textarea>
+
+        <small class="field-error"
+          *ngIf="description.invalid && description.touched">
+          Please describe your website requirements.
+        </small>
+
+        <small class="character-count">
+          {{ enquiry.description.length }} / 3000 characters
+        </small>
+      </div>
+
+      <!-- Success Message -->
+      <div
+        class="form-messages"
+        *ngIf="successMessage"
+        role="status"
+      >
+        <strong>✓ Registration Successful!</strong>
+        <p>{{ successMessage }}</p>
+      </div>
+
+      <!-- Error Message -->
+      <div
+        class="form-errors"
+        *ngIf="errorMessage"
+        role="alert"
+      >
+        <strong>Submission Failed</strong>
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="registrationForm.invalid || submitting"
+      >
+        <ng-container *ngIf="!submitting">
+          Submit Website Requirement →
+        </ng-container>
+
+        <ng-container *ngIf="submitting">
+          Submitting...
+        </ng-container>
+      </button>
+
+      <p class="privacy-note">
+        Your information will be used to contact you about your
+        website project.
+      </p>
+
+    </form>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="register-footer">
+    © 2026 VJM Web Solutions. All Rights Reserved.
+  </footer>
+
+</div>

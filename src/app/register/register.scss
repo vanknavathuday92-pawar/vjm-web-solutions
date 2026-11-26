@@ -1,0 +1,449 @@
+
+:host {
+  display: block;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #17233d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.register-page {
+  min-height: 100vh;
+  background: #f2f7ff;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.register-navbar {
+  background: #ffffff;
+  padding: 17px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(20, 43, 80, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #142b50;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  background: #246fe5;
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.back-link {
+  color: #246fe5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.back-link:hover {
+  color: #1555b9;
+}
+
+/* =========================
+   REGISTRATION CONTAINER
+========================= */
+
+.register-container {
+  max-width: 900px;
+  width: 94%;
+  margin: 45px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(20, 43, 80, 0.07);
+}
+
+/* =========================
+   FORM HEADING
+========================= */
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #246fe5;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.form-heading h1 {
+  color: #142b50;
+  font-size: 34px;
+  line-height: 1.3;
+  margin: 10px 0 12px;
+}
+
+.form-heading p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* =========================
+   FORM SECTION HEADINGS
+========================= */
+
+form h2 {
+  color: #142b50;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 25px 0;
+}
+
+/* =========================
+   FORM GRID
+========================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+
+/* =========================
+   FORM GROUP
+========================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce5f2;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #17233d;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #246fe5;
+  box-shadow: 0 0 0 3px rgba(36, 111, 229, 0.10);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.7;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* =========================
+   FORM DIVIDER
+========================= */
+
+.form-divider {
+  height: 1px;
+  background: #e2eaf5;
+  margin: 15px 0 30px;
+}
+
+/* =========================
+   FIELD VALIDATION
+========================= */
+
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.form-group input.ng-invalid.ng-touched,
+.form-group select.ng-invalid.ng-touched,
+.form-group textarea.ng-invalid.ng-touched {
+  border-color: #dc2626;
+}
+
+.character-count {
+  color: #64748b;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+
+.form-messages {
+  padding: 16px 18px;
+  margin: 20px 0;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  animation: messageSlide 0.3s ease;
+}
+
+.form-messages strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.form-messages p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.form-errors {
+  padding: 16px 18px;
+  margin: 20px 0;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  animation: messageSlide 0.3s ease;
+}
+
+.form-errors strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.form-errors p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  background: #246fe5;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #1555b9;
+  transform: translateY(-2px);
+}
+
+.submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-button:disabled {
+  background: #93b8f3;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* =========================
+   PRIVACY NOTE
+========================= */
+
+.privacy-note {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.register-footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: #142b50;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .register-container {
+    padding: 30px;
+    margin: 30px auto;
+  }
+
+  .form-heading h1 {
+    font-size: 29px;
+  }
+
+  .form-grid {
+    gap: 0 15px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 550px) {
+  .register-navbar {
+    padding: 14px 4%;
+  }
+
+  .brand {
+    font-size: 16px;
+    gap: 7px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+  }
+
+  .back-link {
+    font-size: 12px;
+  }
+
+  .register-container {
+    width: 94%;
+    padding: 23px 17px;
+    margin: 22px auto;
+    border-radius: 11px;
+  }
+
+  .form-heading {
+    margin-bottom: 30px;
+  }
+
+  .form-heading h1 {
+    font-size: 26px;
+  }
+
+  .form-heading p {
+    font-size: 13px;
+  }
+
+  form h2 {
+    font-size: 18px;
+    margin: 22px 0;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-group {
+    margin-bottom: 19px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .submit-button {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .register-footer {
+    font-size: 12px;
+    padding: 20px 10px;
+  }
+}

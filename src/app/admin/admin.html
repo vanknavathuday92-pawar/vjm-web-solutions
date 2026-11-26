@@ -1,0 +1,630 @@
+
+<div class="admin-page">
+
+  <!-- NAVBAR -->
+  <header class="admin-navbar">
+
+    <a routerLink="/" class="admin-brand">
+      <span class="brand-icon">V</span>
+      VJM Web Solutions
+    </a>
+
+    <div class="navbar-actions">
+
+      <a routerLink="/" class="home-link">
+        View Website
+      </a>
+
+      <button
+        *ngIf="currentUser"
+        class="header-logout"
+        (click)="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- ADMIN LOGIN -->
+  <main class="login-container" *ngIf="!currentUser">
+
+    <section class="login-card">
+
+      <div class="login-icon">V</div>
+
+      <span class="eyebrow">
+        SECURE ADMINISTRATION
+      </span>
+
+      <h1>Admin Login</h1>
+
+      <p>
+        Sign in to manage customer website enquiries.
+      </p>
+
+      <form
+        (ngSubmit)="login()"
+        #adminForm="ngForm">
+
+        <label for="email">
+          Admin Email Address
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter admin email"
+          autocomplete="username"
+          required
+          email
+        >
+
+        <label for="password">
+          Password
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+        <div class="alert error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="adminForm.invalid || loading">
+
+          {{ loading ? 'Signing in...' : 'Login to Dashboard →' }}
+
+        </button>
+
+      </form>
+
+      <p class="security-note">
+        🔒 Protected by Firebase Authentication
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- ADMIN DASHBOARD -->
+  <main
+    class="dashboard-container"
+    *ngIf="currentUser">
+
+    <!-- Dashboard heading -->
+    <section class="dashboard-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          VJM WEB SOLUTIONS
+        </span>
+
+        <h1>Admin Dashboard</h1>
+
+        <p>
+          Welcome, {{ currentUser.email }}
+        </p>
+
+      </div>
+
+      <button
+        class="refresh-button"
+        (click)="loadEnquiries()">
+        ↻ Refresh
+      </button>
+
+    </section>
+
+
+    <!-- Alerts -->
+    <div class="alert success" *ngIf="successMessage">
+      {{ successMessage }}
+    </div>
+
+    <div class="alert error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <div class="stat-card">
+
+        <span class="stat-icon blue">👥</span>
+
+        <div>
+          <p>Total Enquiries</p>
+          <h2>{{ totalCount }}</h2>
+        </div>
+
+      </div>
+
+      <div class="stat-card">
+
+        <span class="stat-icon orange">🔔</span>
+
+        <div>
+          <p>New Enquiries</p>
+          <h2>{{ newCount }}</h2>
+        </div>
+
+      </div>
+
+      <div class="stat-card">
+
+        <span class="stat-icon purple">⏳</span>
+
+        <div>
+          <p>In Progress</p>
+          <h2>{{ progressCount }}</h2>
+        </div>
+
+      </div>
+
+      <div class="stat-card">
+
+        <span class="stat-icon green">✓</span>
+
+        <div>
+          <p>Completed</p>
+          <h2>{{ completedCount }}</h2>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CUSTOMER ENQUIRIES -->
+    <section class="enquiry-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Customer Enquiries</h2>
+          <p>View and manage website registrations.</p>
+        </div>
+
+      </div>
+
+
+      <!-- SEARCH AND FILTER -->
+      <div class="filter-row">
+
+        <input
+          type="search"
+          [(ngModel)]="searchText"
+          name="searchText"
+          placeholder="Search name, mobile, email or business..."
+        >
+
+        <select
+          [(ngModel)]="statusFilter"
+          name="statusFilter">
+
+          <option value="All">All Status</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+
+        </select>
+
+      </div>
+
+
+      <!-- LOADING -->
+      <div class="loading-message" *ngIf="dataLoading">
+        Loading customer enquiries...
+      </div>
+
+
+      <!-- CUSTOMER TABLE -->
+      <div
+        class="table-wrapper"
+        *ngIf="!dataLoading">
+
+        <table *ngIf="filteredEnquiries.length > 0">
+
+          <thead>
+
+            <tr>
+              <th>Customer</th>
+              <th>Mobile</th>
+              <th>Website Type</th>
+              <th>Budget</th>
+              <th>Status</th>
+              <th>Registered</th>
+              <th>Actions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let item of filteredEnquiries">
+
+              <td>
+                <strong>{{ item.customerName }}</strong>
+                <small>{{ item.businessName || 'Individual customer' }}</small>
+              </td>
+
+              <td>{{ item.mobile }}</td>
+
+              <td>{{ item.websiteType }}</td>
+
+              <td>{{ item.budget }}</td>
+
+              <td>
+
+                <span
+                  class="status-badge"
+                  [ngClass]="(item.status || 'New').toLowerCase().replace(' ', '-')">
+
+                  {{ item.status || 'New' }}
+
+                </span>
+
+              </td>
+
+              <td>
+                {{ item.createdAt?.toDate() | date:'dd MMM yyyy' }}
+              </td>
+
+              <td class="action-cell">
+
+                <button
+                  class="action-button view-button"
+                  (click)="viewEnquiry(item)">
+                  View
+                </button>
+
+                <button
+                  class="action-button edit-button"
+                  (click)="startEdit(item)">
+                  Edit
+                </button>
+
+                <button
+                  class="action-button delete-button"
+                  (click)="deleteEnquiry(item)">
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+
+        <div
+          class="empty-state"
+          *ngIf="filteredEnquiries.length === 0">
+
+          <h3>No customer enquiries found</h3>
+
+          <p>
+            New website registrations will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- VIEW CUSTOMER DETAILS -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedEnquiry"
+    (click)="closeView()">
+
+    <section
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Customer enquiry details"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+
+        <div>
+          <h2>Customer Details</h2>
+          <p>Complete website requirement information</p>
+        </div>
+
+        <button
+          class="close-button"
+          (click)="closeView()">
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="detail-grid">
+
+        <div>
+          <small>Customer Name</small>
+          <strong>{{ selectedEnquiry.customerName }}</strong>
+        </div>
+
+        <div>
+          <small>Mobile</small>
+          <strong>{{ selectedEnquiry.mobile }}</strong>
+        </div>
+
+        <div>
+          <small>Email</small>
+          <strong>{{ selectedEnquiry.email }}</strong>
+        </div>
+
+        <div>
+          <small>Business</small>
+          <strong>{{ selectedEnquiry.businessName || 'Not provided' }}</strong>
+        </div>
+
+        <div>
+          <small>Website Type</small>
+          <strong>{{ selectedEnquiry.websiteType }}</strong>
+        </div>
+
+        <div>
+          <small>Budget</small>
+          <strong>{{ selectedEnquiry.budget }}</strong>
+        </div>
+
+        <div>
+          <small>Pages</small>
+          <strong>{{ selectedEnquiry.pages || 'Not specified' }}</strong>
+        </div>
+
+        <div>
+          <small>Status</small>
+          <strong>{{ selectedEnquiry.status || 'New' }}</strong>
+        </div>
+
+      </div>
+
+
+      <div class="description-box">
+
+        <small>Required Features</small>
+
+        <p>
+          {{ selectedEnquiry.features || 'Not provided' }}
+        </p>
+
+        <small>Website Description</small>
+
+        <p>
+          {{ selectedEnquiry.description }}
+        </p>
+
+      </div>
+
+
+      <!-- CONTACT OPTIONS -->
+      <h3 class="contact-heading">
+        Contact Customer
+      </h3>
+
+      <div class="contact-actions">
+
+        <a
+          class="contact-button call-button"
+          [href]="callCustomer(selectedEnquiry.mobile)">
+          ☎ Call
+        </a>
+
+        <a
+          class="contact-button whatsapp-button"
+          [href]="whatsappCustomer(selectedEnquiry.mobile)"
+          target="_blank"
+          rel="noopener noreferrer">
+          WhatsApp
+        </a>
+
+        <a
+          class="contact-button email-button"
+          [href]="emailCustomer(selectedEnquiry.email)">
+          ✉ Email
+        </a>
+
+      </div>
+
+
+      <div class="modal-footer">
+
+        <button
+          class="action-button edit-button"
+          (click)="startEdit(selectedEnquiry)">
+          Edit Customer
+        </button>
+
+        <button
+          class="action-button delete-button"
+          (click)="deleteEnquiry(selectedEnquiry)">
+          Delete Customer
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- EDIT CUSTOMER DETAILS -->
+  <div
+    class="modal-backdrop"
+    *ngIf="editingEnquiry"
+    (click)="closeEdit()">
+
+    <section
+      class="modal-card edit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Edit customer details"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+
+        <div>
+          <h2>Edit Customer</h2>
+          <p>Update customer and project details</p>
+        </div>
+
+        <button
+          class="close-button"
+          (click)="closeEdit()">
+          ×
+        </button>
+
+      </div>
+
+
+      <form
+        #editCustomerForm="ngForm"
+        (ngSubmit)="saveEdit()">
+
+        <label>Customer Name *</label>
+
+        <input
+          name="editName"
+          [(ngModel)]="editForm.customerName"
+          required
+        >
+
+        <label>Mobile Number *</label>
+
+        <input
+          name="editMobile"
+          [(ngModel)]="editForm.mobile"
+          required
+        >
+
+        <label>Email Address *</label>
+
+        <input
+          name="editEmail"
+          type="email"
+          [(ngModel)]="editForm.email"
+          required
+          email
+        >
+
+        <label>Business Name</label>
+
+        <input
+          name="editBusiness"
+          [(ngModel)]="editForm.businessName"
+        >
+
+        <label>Website Type</label>
+
+        <input
+          name="editWebsite"
+          [(ngModel)]="editForm.websiteType"
+        >
+
+        <label>Estimated Budget</label>
+
+        <input
+          name="editBudget"
+          [(ngModel)]="editForm.budget"
+        >
+
+        <label>Number of Pages</label>
+
+        <input
+          name="editPages"
+          [(ngModel)]="editForm.pages"
+        >
+
+        <label>Required Features</label>
+
+        <textarea
+          name="editFeatures"
+          [(ngModel)]="editForm.features"
+          rows="3">
+        </textarea>
+
+        <label>Website Description</label>
+
+        <textarea
+          name="editDescription"
+          [(ngModel)]="editForm.description"
+          rows="4">
+        </textarea>
+
+        <label>Project Status</label>
+
+        <select
+          name="editStatus"
+          [(ngModel)]="editForm.status">
+
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+
+        </select>
+
+
+        <div class="modal-footer">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeEdit()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-button"
+            [disabled]="editCustomerForm.invalid || saving">
+
+            {{ saving ? 'Saving...' : 'Save Changes' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    © 2026 VJM Web Solutions. All Rights Reserved.
+  </footer>
+
+</div>
