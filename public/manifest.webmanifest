@@ -1,0 +1,17 @@
+
+{
+  "name": "VJM Web Solutions",
+  "short_name": "VJM Web",
+  "description": "Professional website development solutions for businesses, education, healthcare and e-commerce.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0756a5",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

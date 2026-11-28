@@ -1,0 +1,8 @@
+
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /register
+
+Sitemap: https://vjm-web-solutions.web.app/sitemap.xml
